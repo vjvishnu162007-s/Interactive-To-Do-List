@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean, accessible, interactive To-Do List application built with HTML5, CSS3, Vanilla JavaScript, and Local Storage." />
+  <title>Interactive To-Do List</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Decorative blurred ambient shapes for 3D depth -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-orb bg-orb-violet"></div>
+    <div class="bg-orb bg-orb-cyan"></div>
+  </div>
+
+  <div class="page-shell">
+    <main class="todo-card" aria-labelledby="app-title">
+      <header class="card-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="4" />
+              <path d="M8.5 12.2l2.3 2.3 4.7-5" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="app-title" class="app-title">To-Do List</h1>
+            <p class="app-subtitle">Capture tasks, stay focused, save automatically.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="composer" aria-label="Add a new task">
+        <form id="task-form" class="task-form" novalidate>
+          <label for="task-input" class="visually-hidden">New task</label>
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+            name="task"
+            placeholder="What needs to be done?"
+            maxlength="200"
+            autocomplete="off"
+            aria-describedby="form-message"
+          />
+          <button type="submit" class="btn btn-primary add-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add</span>
+          </button>
+        </form>
+        <p id="form-message" class="inline-message" role="alert" aria-live="polite" hidden></p>
+        <p id="storage-message" class="inline-message storage-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="list-section" aria-label="Your tasks">
+        <ul id="task-list" class="task-list"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <svg class="empty-illustration" viewBox="0 0 180 130" width="180" height="130" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="emptyCardGrad" x1="28" y1="20" x2="152" y2="112" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#312e81" stop-opacity="0.72" />
+                <stop offset="1" stop-color="#1e1b4b" stop-opacity="0.58" />
+              </linearGradient>
+              <linearGradient id="emptyAccentGrad" x1="48" y1="44" x2="72" y2="68" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee" />
+                <stop offset="1" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="90" cy="112" rx="58" ry="9" fill="#050816" fill-opacity="0.55" />
+            <rect x="30" y="22" width="120" height="82" rx="16" fill="url(#emptyCardGrad)" stroke="#a5b4fc" stroke-opacity="0.28" stroke-width="1.5" />
+            <rect x="46" y="40" width="20" height="20" rx="6" fill="url(#emptyAccentGrad)" />
+            <path d="M51.5 50l3 3 6-6.5" stroke="#0b1026" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="76" y="44" width="56" height="6" rx="3" fill="#e0e7ff" fill-opacity="0.65" />
+            <rect x="76" y="54" width="36" height="5" rx="2.5" fill="#a5b4fc" fill-opacity="0.32" />
+            <rect x="46" y="72" width="20" height="20" rx="6" fill="#0f172a" fill-opacity="0.45" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5" />
+            <rect x="76" y="76" width="50" height="6" rx="3" fill="#c7d2fe" fill-opacity="0.38" />
+            <rect x="76" y="86" width="28" height="5" rx="2.5" fill="#a5b4fc" fill-opacity="0.24" />
+            <circle cx="144" cy="24" r="10" fill="#22d3ee" fill-opacity="0.2" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.4" />
+            <path d="M144 19.5v9M139.5 24h9" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <p class="empty-title">Your list is empty</p>
+          <p class="empty-text">Add your first task above to get started.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
